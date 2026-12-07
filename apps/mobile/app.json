@@ -80,6 +80,7 @@
       "./queries.js",
       "./plugins/withEmbeddedAndroidBundle.js",
       "./plugins/withIosDeploymentTarget.js",
+      "./plugins/withIosSceneLifecycle.js",
       [
         "expo-build-properties",
         {
