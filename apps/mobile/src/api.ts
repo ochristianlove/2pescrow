@@ -19,9 +19,10 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const base = apiUrl();
   const isUpload = init?.body instanceof FormData;
   const isChainFlow = /\/(ethereum-funding|signals|disputes|fulfilment-proof-hash)\b/.test(path);
-  const timeoutMs = isUpload ? 60_000 : isChainFlow ? 45_000 : 15_000;
+  const isAuthFlow = /\/v1\/auth\/magic-link\b/.test(path);
+  const timeoutMs = isUpload ? 60_000 : isChainFlow ? 45_000 : isAuthFlow ? 30_000 : 15_000;
   const method = (init?.method || "GET").toUpperCase();
-  const canRetry = method === "GET" && !init?.signal;
+  const canRetry = (method === "GET" || isAuthFlow) && !init?.signal;
 
   let response: Response | null = null;
   let lastNetworkError: unknown = null;

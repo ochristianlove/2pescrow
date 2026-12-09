@@ -9,7 +9,7 @@ export function apiUrl(): string {
   const fromEnv = clean(process.env.EXPO_PUBLIC_API_URL);
   if (fromEnv) return fromEnv;
   const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
-  return clean(extra?.apiUrl) || "https://api.45.90.223.177.sslip.io";
+  return clean(extra?.apiUrl) || "https://api.2pescrow.com";
 }
 
 /** Website used for wallet signing and the public privacy page. */
