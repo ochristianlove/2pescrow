@@ -53,7 +53,7 @@ export function WalletControl() {
         onClick={() => setOpen((value) => !value)}
       >
         {connectedWalletCount > 0 && <span className="wallet-pill-dot" aria-hidden />}
-        <span>{buttonLabel}</span>
+        <span className="wallet-control-label">{buttonLabel}</span>
         <span className="wallet-control-chevron" aria-hidden>⌄</span>
       </button>
       {open && (
