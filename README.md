@@ -4,6 +4,7 @@
 **FAQ & Security Architecture:** [https://2pescrow.com/faq](https://2pescrow.com/faq)  
 **Special Resolvers (Partner Escrow Infrastructure):** [https://2pescrow.com/special-resolvers](https://2pescrow.com/special-resolvers)  
 **Terms & Privacy:** [Terms of Service](https://2pescrow.com/terms) · [Privacy Policy](https://2pescrow.com/privacy)  
+**Official Profiles:** [X (@2Pescrow)](https://x.com/2Pescrow) · [LinkedIn](https://www.linkedin.com/company/2pescrow) · [Instagram](https://www.instagram.com/2pescrow/) · [TikTok](https://www.tiktok.com/@2pescrow)  
 **License:** [MIT License](./LICENSE)
 
 2Pescrow is an open-source, non-custodial peer-to-peer (P2P) escrow protocol for ERC-20 **USDT** and **USDC** on Ethereum Mainnet (with optional TRON TRC-20 support). Every trade deploys an isolated per-trade escrow smart contract (`EscrowDeal` V2 via EIP-1167 minimal proxy) so funds sit directly on-chain until buyer release, mutual/seller cancellation, or an on-chain dispute ruling. **2Pescrow never holds user private keys, seed phrases, or escrowed tokens in company custody.**

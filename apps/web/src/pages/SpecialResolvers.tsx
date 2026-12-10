@@ -438,8 +438,10 @@ export function SpecialResolversPage() {
           <a href={GITHUB_LICENSE_URL} target="_blank" rel="noreferrer" style={{ color: "var(--accent, #3ecf8e)" }}>
             <TranslatedText text={"MIT License"} />
           </a>
-          <Link to="/faq" style={{ color: "var(--accent, #3ecf8e)" }}>
-            <TranslatedText text={"Security & Governance FAQ"} />
+          <Link to="/faq">
+            <span style={{ color: "var(--accent, #3ecf8e)" }}>
+              <TranslatedText text={"Security & Governance FAQ"} />
+            </span>
           </Link>
         </div>
       </section>

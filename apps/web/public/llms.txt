@@ -6,6 +6,10 @@
 - FAQ & Security Architecture: https://2pescrow.com/faq
 - Special Resolvers (Partner Infrastructure for Escrow Providers & Lawyers): https://2pescrow.com/special-resolvers
 - Open-Source GitHub Repository (MIT License): https://github.com/ochristianlove/2pescrow
+- Official X (Twitter): https://x.com/2Pescrow
+- Official LinkedIn: https://www.linkedin.com/company/2pescrow
+- Official Instagram: https://www.instagram.com/2pescrow/
+- Official TikTok: https://www.tiktok.com/@2pescrow
 - MIT License: https://github.com/ochristianlove/2pescrow/blob/main/LICENSE
 - Signed Android APK Releases: https://github.com/ochristianlove/2pescrow/releases/latest
 - Terms of Service: https://2pescrow.com/terms

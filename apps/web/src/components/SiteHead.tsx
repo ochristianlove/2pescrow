@@ -6,6 +6,10 @@ import { FALLBACK_FAQ } from "../pages/Faq";
 import {
   GITHUB_LICENSE_URL,
   GITHUB_REPO_URL,
+  OFFICIAL_INSTAGRAM_URL,
+  OFFICIAL_LINKEDIN_URL,
+  OFFICIAL_TIKTOK_URL,
+  OFFICIAL_X_URL,
   SITE_ORIGIN,
   VERIFIED_MAINNET_CONTRACTS,
 } from "../lib/verifiedContracts";
@@ -173,6 +177,10 @@ export function SiteHead() {
 
     const sameAs: string[] = [
       GITHUB_REPO_URL,
+      OFFICIAL_X_URL,
+      OFFICIAL_LINKEDIN_URL,
+      OFFICIAL_INSTAGRAM_URL,
+      OFFICIAL_TIKTOK_URL,
       ...VERIFIED_MAINNET_CONTRACTS.map((c) => c.etherscanUrl),
       ...VERIFIED_MAINNET_CONTRACTS.filter((c) => c.sourcifyUrl).map((c) => c.sourcifyUrl as string),
     ];

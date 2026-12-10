@@ -3,6 +3,10 @@ export const GITHUB_REPO_URL = "https://github.com/ochristianlove/2pescrow";
 export const GITHUB_LICENSE_URL = "https://github.com/ochristianlove/2pescrow/blob/main/LICENSE";
 export const GITHUB_CONTRACTS_URL = "https://github.com/ochristianlove/2pescrow/tree/main/contracts/contracts";
 export const GITHUB_RELEASES_URL = "https://github.com/ochristianlove/2pescrow/releases/latest";
+export const OFFICIAL_X_URL = "https://x.com/2Pescrow";
+export const OFFICIAL_LINKEDIN_URL = "https://www.linkedin.com/company/2pescrow";
+export const OFFICIAL_INSTAGRAM_URL = "https://www.instagram.com/2pescrow/";
+export const OFFICIAL_TIKTOK_URL = "https://www.tiktok.com/@2pescrow";
 
 export type VerifiedContract = {
   id: "factory" | "resolverRouter" | "escrowDeal" | "legacyFactory";

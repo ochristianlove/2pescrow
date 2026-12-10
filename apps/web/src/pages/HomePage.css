@@ -682,6 +682,11 @@
   display: grid;
   gap: 0.65rem;
 }
+@media (min-width: 600px) {
+  .home-community-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .home-community-card {
   display: grid;
   grid-template-columns: auto 1fr;

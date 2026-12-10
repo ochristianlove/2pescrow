@@ -93,13 +93,17 @@ function contractsListHtml() {
 
 function navFooterHtml() {
   return `<nav aria-label="Primary">
-  <a href="/">Home</a> · <a href="/faq">FAQ &amp; Security</a> · <a href="/special-resolvers">Special Resolvers</a> · <a href="/referrals">Referrals</a> · <a href="/blog">Blog</a> · <a href="/help">Help</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="${GITHUB_REPO}">GitHub (MIT)</a>
+  <a href="/">Home</a> · <a href="/faq">FAQ &amp; Security</a> · <a href="/special-resolvers">Special Resolvers</a> · <a href="/referrals">Referrals</a> · <a href="/blog">Blog</a> · <a href="/help">Help</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="${GITHUB_REPO}">GitHub (MIT)</a> · <a href="https://x.com/2Pescrow">X</a> · <a href="https://www.linkedin.com/company/2pescrow">LinkedIn</a> · <a href="https://www.instagram.com/2pescrow/">Instagram</a> · <a href="https://www.tiktok.com/@2pescrow">TikTok</a>
 </nav>`;
 }
 
 function buildSchema(route) {
   const sameAs = [
     GITHUB_REPO,
+    "https://x.com/2Pescrow",
+    "https://www.linkedin.com/company/2pescrow",
+    "https://www.instagram.com/2pescrow/",
+    "https://www.tiktok.com/@2pescrow",
     ...CONTRACTS.map((c) => c.etherscan),
     ...CONTRACTS.map((c) => c.sourcify),
   ];
