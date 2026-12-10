@@ -19,9 +19,10 @@ test("published FAQ entries keep admin order and drafts stay off the public list
   });
   try {
     const seeded = await prisma.faqEntry.findMany({ where: { id: { startsWith: "faq-" } }, orderBy: { sortOrder: "asc" } });
-    assert.equal(seeded.length, 10);
-    assert.equal(seeded[0]?.question, "What does a referrer earn?");
+    assert.equal(seeded.length, 13);
+    assert.equal(seeded[0]?.question, "How safe is a trade on 2Pescrow?");
     assert.equal(seeded.find((row) => row.id === "faq-safety-funds")?.question, "How are the funds protected?");
+    assert.equal(seeded.find((row) => row.id === "faq-resolver-architecture")?.id, "faq-resolver-architecture");
 
     const publicRows = await prisma.faqEntry.findMany({ where: { published: true, question: { startsWith: stamp } } });
     assert.deepEqual(publicRows.map((row) => row.id), [live.id]);
@@ -37,10 +38,19 @@ test("published FAQ entries keep admin order and drafts stay off the public list
     }
   } finally {
     const original = [
-      ["faq-referrer-earn", 0],
-      ["faq-agent-earn", 1],
-      ["faq-agent-withheld", 2],
-      ["faq-agent-referral-stack", 3],
+      ["faq-safety-trade", 0],
+      ["faq-verified-contracts", 1],
+      ["faq-resolver-architecture", 2],
+      ["faq-safety-funds", 3],
+      ["faq-special-resolvers", 4],
+      ["faq-safety-unsettled", 5],
+      ["faq-safety-privacy", 6],
+      ["faq-safety-spend", 7],
+      ["faq-safety-silence", 8],
+      ["faq-referrer-earn", 9],
+      ["faq-agent-earn", 10],
+      ["faq-agent-withheld", 11],
+      ["faq-agent-referral-stack", 12],
     ] as const;
     await prisma.faqEntry.deleteMany({ where: { id: { in: [created.id, live.id] } } });
     await prisma.$transaction(original.map(([id, sortOrder]) => prisma.faqEntry.update({ where: { id }, data: { sortOrder } })));

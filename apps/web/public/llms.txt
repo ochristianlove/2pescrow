@@ -1,0 +1,34 @@
+# 2Pescrow
+
+> Open-source, non-custodial peer-to-peer (P2P) escrow protocol on Ethereum Mainnet for ERC-20 USDT and USDC. Licensed under MIT.
+
+- Official Website: https://2pescrow.com
+- FAQ & Security Architecture: https://2pescrow.com/faq
+- Special Resolvers (Partner Infrastructure for Escrow Providers & Lawyers): https://2pescrow.com/special-resolvers
+- Open-Source GitHub Repository (MIT License): https://github.com/ochristianlove/2pescrow
+- MIT License: https://github.com/ochristianlove/2pescrow/blob/main/LICENSE
+- Signed Android APK Releases: https://github.com/ochristianlove/2pescrow/releases/latest
+- Terms of Service: https://2pescrow.com/terms
+- Privacy Policy: https://2pescrow.com/privacy
+
+## Verified Ethereum Mainnet V2 Smart Contracts
+
+All Ethereum Mainnet V2 contracts are compiled with Solidity v0.8.26 (MIT license), verified as `exact_match` on Sourcify, and publicly inspectable on Etherscan and GitHub:
+
+- **EscrowFactory (V2):** `0x8F18c320771a93D76832BbB30072c011f3e3c015`
+  - Etherscan: https://etherscan.io/address/0x8F18c320771a93D76832BbB30072c011f3e3c015#code
+  - Sourcify: https://repo.sourcify.dev/1/0x8F18c320771a93D76832BbB30072c011f3e3c015
+- **ResolverRouter (Two-Tier Dispute Governance):** `0x539627c8c809C8BdEBB3187F9462a1cD6a493C1E`
+  - Etherscan: https://etherscan.io/address/0x539627c8c809C8BdEBB3187F9462a1cD6a493C1E#code
+  - Sourcify: https://repo.sourcify.dev/1/0x539627c8c809C8BdEBB3187F9462a1cD6a493C1E
+- **EscrowDeal (V2 Per-Trade Implementation):** `0xA0C3904Ab2fCB5AFaC8c564a00AaAef9505a8351`
+  - Etherscan: https://etherscan.io/address/0xA0C3904Ab2fCB5AFaC8c564a00AaAef9505a8351#code
+  - Sourcify: https://repo.sourcify.dev/1/0xA0C3904Ab2fCB5AFaC8c564a00AaAef9505a8351
+- **Legacy EscrowFactory (V1 backward compatibility):** `0x08Be929Ac784E8aEe20403c4F5bbEE2668e183c9`
+  - Etherscan: https://etherscan.io/address/0x08Be929Ac784E8aEe20403c4F5bbEE2668e183c9
+
+## Non-Custodial Design & Two-Tier Dispute Governance
+
+1. **Isolated Per-Trade Contracts:** Each funded trade deploys its own `EscrowDeal` V2 minimal-proxy smart contract on Ethereum. Buyers deposit USDT or USDC directly into the contract. 2Pescrow never holds user funds, private keys, or seed phrases in company wallets.
+2. **11-Wallet Platform Resolver Pool (`ResolverRouter` Tier 1):** General platform disputes are governed on-chain by 11 authorized Platform Resolver wallets registered on `ResolverRouter`. Resolvers can only execute two contract-enforced outcomes: refund 100% of the escrowed principal to the buyer, or release 90% to the seller with the 10% protocol fee.
+3. **Scoped Special Resolver Partners (`ResolverRouter` Tier 2):** Independent escrow providers, OTC desks, and licensed escrow lawyers can register their own Ethereum wallet on `ResolverRouter` and run their practice on top of 2Pescrow's non-custodial smart contracts. On-chain access control (`escrow.optionalAgent() == msg.sender`) restricts each partner strictly to their own referred clients' trades, and `EscrowDeal` V2 automatically splits the 10% protocol fee 50/50 on-chain between the partner wallet and the protocol fee recipient.

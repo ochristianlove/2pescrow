@@ -11,6 +11,7 @@ import { SocialMark, socialLinks } from "../components/CommunityLinks";
 import { eventLabel } from "../lib/eventLabel";
 import { TradePartyBadge } from "../components/TradePartyBadge";
 import { FALLBACK_FAQ } from "./Faq";
+import { GITHUB_LICENSE_URL, GITHUB_REPO_URL, VERIFIED_MAINNET_CONTRACTS } from "../lib/verifiedContracts";
 import "./HomePage.css";
 
 type HomeReferral = {
@@ -400,6 +401,56 @@ export function HomePage() {
             <strong>{t("Non-custodial rail")}</strong>
             <span>{t("Smart contracts hold the funds on Ethereum while you run your legal or escrow practice on top.")}</span>
           </div>
+        </div>
+      </section>
+
+      <section className="home-proof-section" aria-labelledby="home-proof-title">
+        <div className="home-proof-head">
+          <div>
+            <p className="eyebrow">{t("Open Source · Verified on Ethereum")}</p>
+            <h2 id="home-proof-title">{t("Verify every contract and governance rule on-chain.")}</h2>
+          </div>
+          <p className="muted">
+            {t(
+              "2Pescrow is open-source under the MIT License. Every trade locks USDT or USDC in its own non-custodial Ethereum smart contract. Disputes are governed by ResolverRouter—an on-chain two-tier registry of 11 Platform Resolver wallets plus independent Special Resolver partners scoped strictly to their own clients.",
+            )}
+          </p>
+        </div>
+
+        <div className="home-proof-grid">
+          {VERIFIED_MAINNET_CONTRACTS.map((contract) => (
+            <article key={contract.id} className="home-proof-card">
+              <div className="home-proof-card-top">
+                <h3>{contract.name}</h3>
+                <span className="home-proof-badge">{t(contract.version)}</span>
+              </div>
+              <p className="home-proof-addr mono">{contract.address}</p>
+              <p className="muted">{t(contract.summary)}</p>
+              <div className="home-proof-links">
+                <a href={contract.etherscanUrl} target="_blank" rel="noreferrer">
+                  Etherscan
+                </a>
+                {contract.sourcifyUrl && (
+                  <a href={contract.sourcifyUrl} target="_blank" rel="noreferrer">
+                    Sourcify
+                  </a>
+                )}
+                <a href={contract.sourceUrl} target="_blank" rel="noreferrer">
+                  {t("Source")}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="home-proof-foot">
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
+            {t("Inspect full source code on GitHub")}
+          </a>
+          <a href={GITHUB_LICENSE_URL} target="_blank" rel="noreferrer">
+            {t("MIT License")}
+          </a>
+          <Link to="/faq">{t("Read security & governance FAQ")}</Link>
         </div>
       </section>
 

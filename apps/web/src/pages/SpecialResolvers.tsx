@@ -3,6 +3,7 @@ import { TranslatedText, useLanguage } from "../lib/language";
 import { Link, useRouter } from "../lib/router";
 import { api } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { GITHUB_LICENSE_URL, GITHUB_REPO_URL, VERIFIED_MAINNET_CONTRACTS } from "../lib/verifiedContracts";
 
 const VOLUME_PRESETS = [25_000, 100_000, 250_000, 1_000_000];
 
@@ -374,6 +375,72 @@ export function SpecialResolversPage() {
               <TranslatedText text={"You hold your own keys. You fund only the small Ethereum network gas when signing an on-chain dispute ruling for a client case, and every USDT/USDC fee share sent to your wallet is immediately yours to hold or withdraw at any time."} />
             </span>
           </p>
+        </div>
+      </section>
+
+      {/* Verified On-Chain Contracts & Governance Proof */}
+      <section className="card-surface" style={{ padding: "clamp(1.75rem, 4vw, 2.75rem)", display: "grid", gap: "1.25rem" }}>
+        <div>
+          <p className="eyebrow" style={{ color: "var(--accent, #3ecf8e)" }}>
+            <TranslatedText text={"Verified Ethereum Mainnet Contracts · MIT Open Source"} />
+          </p>
+          <h2 style={{ margin: "0.25rem 0 0", letterSpacing: "-0.025em" }}>
+            <TranslatedText text={"Inspect the two-tier ResolverRouter and EscrowDeal V2 contracts on-chain"} />
+          </h2>
+          <p className="muted" style={{ margin: "0.5rem 0 0", maxWidth: "70ch", lineHeight: 1.6 }}>
+            <TranslatedText text={"Every Special Resolver wallet is authorized on ResolverRouter alongside 2Pescrow's 11 Platform Resolver wallets. The smart contract enforces strict isolation: Special Resolvers can only call resolveDispute or withdrawDispute on escrows where optionalAgent equals their wallet, and EscrowDeal V2 splits the 10% protocol fee 50/50 automatically on-chain."} />
+          </p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
+          {VERIFIED_MAINNET_CONTRACTS.map((contract) => (
+            <article
+              key={contract.id}
+              style={{
+                padding: "1.1rem",
+                borderRadius: "12px",
+                border: "1px solid var(--border)",
+                background: "rgba(5, 14, 22, 0.65)",
+                display: "grid",
+                gap: "0.45rem",
+                alignContent: "start",
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+                <strong>{contract.name}</strong>
+                <span className="muted" style={{ fontSize: "0.78rem" }}><TranslatedText text={contract.version} /></span>
+              </div>
+              <code className="mono" style={{ fontSize: "0.78rem", wordBreak: "break-all", color: "var(--warn, #e8b84a)" }}>
+                {contract.address}
+              </code>
+              <p className="muted" style={{ margin: 0, fontSize: "0.86rem", lineHeight: 1.5 }}>
+                <TranslatedText text={contract.summary} />
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", fontSize: "0.84rem", fontWeight: 600, marginTop: "0.2rem" }}>
+                <a href={contract.etherscanUrl} target="_blank" rel="noreferrer" style={{ color: "var(--accent, #3ecf8e)" }}>
+                  Etherscan
+                </a>
+                {contract.sourcifyUrl && (
+                  <a href={contract.sourcifyUrl} target="_blank" rel="noreferrer" style={{ color: "var(--accent, #3ecf8e)" }}>
+                    Sourcify
+                  </a>
+                )}
+                <a href={contract.sourceUrl} target="_blank" rel="noreferrer" style={{ color: "var(--accent, #3ecf8e)" }}>
+                  <TranslatedText text={"Source"} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1.2rem", fontSize: "0.88rem", fontWeight: 600 }}>
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer" style={{ color: "var(--accent, #3ecf8e)" }}>
+            <TranslatedText text={"GitHub Repository (Open Source)"} />
+          </a>
+          <a href={GITHUB_LICENSE_URL} target="_blank" rel="noreferrer" style={{ color: "var(--accent, #3ecf8e)" }}>
+            <TranslatedText text={"MIT License"} />
+          </a>
+          <Link to="/faq" style={{ color: "var(--accent, #3ecf8e)" }}>
+            <TranslatedText text={"Security & Governance FAQ"} />
+          </Link>
         </div>
       </section>
 

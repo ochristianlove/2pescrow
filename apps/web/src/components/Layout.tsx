@@ -144,9 +144,10 @@ export function Layout({ children }: { children: ReactNode }) {
           <div>
             <h2>{t("Read")}</h2>
             <Link to="/blog">{t("Blog")}</Link>
-            <a href="https://github.com/ochristianlove/2pescrow" target="_blank" rel="noreferrer">{t("GitHub (Open Source)")}</a>
+            <a href="https://github.com/ochristianlove/2pescrow" target="_blank" rel="noreferrer">{t("GitHub (MIT Open Source)")}</a>
             <a href="https://github.com/ochristianlove/2pescrow/releases/latest" target="_blank" rel="noreferrer">{t("Android APK")}</a>
-            <a href={`https://etherscan.io/address/${escrowFactory}`} target="_blank" rel="noreferrer">Etherscan</a>
+            <a href={`https://etherscan.io/address/${escrowFactory}#code`} target="_blank" rel="noreferrer">{t("EscrowFactory (Etherscan)")}</a>
+            <a href="https://etherscan.io/address/0x539627c8c809C8BdEBB3187F9462a1cD6a493C1E#code" target="_blank" rel="noreferrer">{t("ResolverRouter (Etherscan)")}</a>
             <a href={`https://repo.sourcify.dev/1/${escrowFactory}`} target="_blank" rel="noreferrer">{t("Sourcify Verified")}</a>
             <Link to="/terms">{t("Terms")}</Link>
             <Link to="/privacy">{t("Privacy")}</Link>

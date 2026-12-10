@@ -56,3 +56,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://2pescrow.com/sitemap.xml
