@@ -320,7 +320,10 @@ function renderRouteHtml(route) {
     /<script id="2pescrow-schema" type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script id="2pescrow-schema" type="application/ld+json">${buildSchema(route)}</script>`,
   );
-  html = html.replace(/<div id="root"><\/div>/i, `<div id="root">${route.bodyHtml}</div>`);
+  html = html.replace(
+    /<div id="root">[\s\S]*?<\/div>(?:\s*<noscript>[\s\S]*?<\/noscript>)?/i,
+    `<div id="root"></div>\n    <noscript>${route.bodyHtml}</noscript>`,
+  );
   return html;
 }
 
