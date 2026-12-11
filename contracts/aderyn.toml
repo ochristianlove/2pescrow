@@ -1,0 +1,17 @@
+version = 1
+
+# Aderyn configuration covering V2 Ethereum contracts, Legacy V1 contracts,
+# Tron V1/V2 contracts, and any future version folders added under contracts/.
+root = "."
+src = "."
+
+exclude = [
+  "contracts/MockERC20.sol",
+  "node_modules/**",
+  "artifacts/**",
+  "cache/**",
+  "typechain-types/**",
+  "test/**",
+  "scripts/**",
+  "verification/**"
+]

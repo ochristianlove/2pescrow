@@ -1,37 +1,81 @@
-.faq-page { max-width: 48rem; }
+.faq-page {
+  width: 100%;
+  max-width: 48rem;
+  min-width: 0;
+}
 .faq-page h1 { margin-bottom: 0.35rem; }
-.faq-list { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
+.faq-page > .muted {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.faq-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
 .faq-list details {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0.85rem 1rem;
   background: var(--surface, transparent);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
-.faq-list summary { cursor: pointer; font-weight: 700; }
-.faq-list p { margin: 0.65rem 0 0; color: var(--muted); line-height: 1.6; }
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.faq-list p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .faq-proof-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   margin-top: 2rem;
   padding: 1.35rem;
   border-radius: 14px;
   border: 1px solid rgba(62, 207, 142, 0.25);
   background: rgba(6, 16, 24, 0.78);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
+  overflow-wrap: anywhere;
 }
 .faq-proof-card h2 {
   margin: 0;
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
 }
 .faq-proof-card p {
   margin: 0;
   line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .faq-contract-list {
   list-style: none;
   padding: 0;
   margin: 0.25rem 0 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
 }
 .faq-contract-list li {
   border: 1px solid var(--border);
@@ -39,10 +83,17 @@
   padding: 0.75rem 0.9rem;
   background: rgba(5, 13, 20, 0.65);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .faq-contract-list code {
   font-size: 0.82rem;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   word-break: break-all;
   color: var(--warn, #e8b84a);
 }
@@ -59,4 +110,18 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.faq-more { margin-top: 0.5rem; font-size: 0.9rem; }
+.faq-more {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 520px) {
+  .faq-list details {
+    padding: 0.8rem 0.85rem;
+  }
+  .faq-proof-card {
+    padding: 1rem;
+  }
+}

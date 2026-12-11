@@ -1,0 +1,18 @@
+{
+  "extends": "solhint:recommended",
+  "rules": {
+    "compiler-version": ["error", "^0.8.20"],
+    "func-visibility": ["warn", { "ignoreConstructors": true }],
+    "not-rely-on-time": "off",
+    "avoid-low-level-calls": "warn",
+    "no-inline-assembly": "warn",
+    "reentrancy": "error",
+    "state-visibility": "error",
+    "check-send-result": "error",
+    "avoid-tx-origin": "error",
+    "max-line-length": ["warn", 140],
+    "reason-string": ["warn", { "maxLength": 64 }],
+    "custom-errors": "off",
+    "gas-custom-errors": "off"
+  }
+}

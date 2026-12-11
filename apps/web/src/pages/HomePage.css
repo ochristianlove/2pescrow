@@ -715,16 +715,45 @@
   color: var(--muted);
   font-size: 0.82rem;
 }
-.home-faq { margin: 2.5rem 0 1rem; }
-.home-faq-list { display: grid; gap: 0.65rem; }
+.home-faq {
+  margin: 2.5rem 0 1rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.home-faq-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  min-width: 0;
+}
 .home-faq-list details {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0.85rem 1rem;
   background: var(--surface, transparent);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
-.home-faq-list summary { cursor: pointer; font-weight: 700; }
-.home-faq-list p { margin: 0.65rem 0 0; color: var(--muted); }
+.home-faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.home-faq-list p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .home-faq-more { margin-top: 0.9rem; }
 
 .home-notes { margin: 2rem 0 0.5rem; }
@@ -807,8 +836,10 @@
 }
 .home-proof-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
 }
 .home-proof-card {
   border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
@@ -816,8 +847,12 @@
   padding: 1.15rem;
   background: rgba(5, 13, 20, 0.75);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
   align-content: start;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .home-proof-card-top {
   display: flex;

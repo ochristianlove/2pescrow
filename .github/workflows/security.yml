@@ -1,0 +1,208 @@
+name: Security Checks
+
+on:
+  push:
+    branches: [main, cursor/api-start-and-prisma-generate]
+  pull_request:
+    branches: [main, cursor/api-start-and-prisma-generate]
+  schedule:
+    # Weekly Monday 06:00 UTC security sweep across all contract versions and dependencies
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  contract-security-tests:
+    name: Smart Contract Security & Invariant Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Compile and run Hardhat security suite
+        working-directory: contracts
+        run: npx hardhat test
+
+  slither:
+    name: Slither Static Analysis (V1, V2, Tron & Future)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci
+      - name: Install Slither and solc versions
+        run: |
+          pip install --upgrade pip
+          pip install slither-analyzer solc-select
+          solc-select install 0.8.26 0.8.24 0.8.20
+          solc-select use 0.8.26
+
+      - name: Scan Ethereum V2 contracts (contracts/contracts)
+        working-directory: contracts
+        run: |
+          mkdir -p security-reports
+          solc-select use 0.8.26
+          slither . \
+            --config-file slither.config.json \
+            --sarif security-reports/slither-eth-v2.sarif \
+            --checklist > security-reports/slither-eth-v2.md || true
+          echo "### Slither — Ethereum V2 (0.8.26)" >> "$GITHUB_STEP_SUMMARY"
+          head -n 80 security-reports/slither-eth-v2.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Scan Ethereum V1 Legacy contracts (contracts/recovered)
+        working-directory: contracts
+        run: |
+          if [ -f recovered/EscrowFactory.sol ]; then
+            solc-select use 0.8.24
+            slither recovered/EscrowFactory.sol \
+              --solc-remaps "@openzeppelin/contracts=../node_modules/@openzeppelin/contracts" \
+              --filter-paths "node_modules" \
+              --sarif security-reports/slither-eth-v1.sarif \
+              --checklist > security-reports/slither-eth-v1.md || true
+            echo "### Slither — Ethereum V1 Legacy (0.8.24)" >> "$GITHUB_STEP_SUMMARY"
+            head -n 80 security-reports/slither-eth-v1.md >> "$GITHUB_STEP_SUMMARY" || true
+          fi
+
+      - name: Scan Tron V1 & V2 contracts (contracts/tron)
+        working-directory: contracts
+        run: |
+          solc-select use 0.8.20
+          for target in tron/TronEscrowFactory.sol tron/TronEscrowFactoryV2.sol; do
+            if [ -f "$target" ]; then
+              base=$(basename "$target" .sol)
+              slither "$target" \
+                --filter-paths "node_modules" \
+                --sarif "security-reports/slither-${base}.sarif" \
+                --checklist > "security-reports/slither-${base}.md" || true
+              echo "### Slither — ${base} (0.8.20)" >> "$GITHUB_STEP_SUMMARY"
+              head -n 60 "security-reports/slither-${base}.md" >> "$GITHUB_STEP_SUMMARY" || true
+            fi
+          done
+
+      - name: Auto-discover and scan newer Solidity versions (v3+)
+        working-directory: contracts
+        run: |
+          solc-select use 0.8.26
+          for dir in v* contracts/v*; do
+            if [ -d "$dir" ]; then
+              for solfile in "$dir"/*.sol; do
+                [ -f "$solfile" ] || continue
+                safe_name=$(echo "$solfile" | tr '/.' '__')
+                # Match pragma version if newer compiler is installed
+                pragma_ver=$(grep -oE '0\.8\.[0-9]+' "$solfile" | head -n 1 || echo "0.8.26")
+                solc-select install "$pragma_ver" >/dev/null 2>&1 || true
+                solc-select use "$pragma_ver" >/dev/null 2>&1 || solc-select use 0.8.26
+                slither "$solfile" \
+                  --solc-remaps "@openzeppelin/contracts=../node_modules/@openzeppelin/contracts" \
+                  --filter-paths "node_modules" \
+                  --sarif "security-reports/slither-${safe_name}.sarif" \
+                  --checklist > "security-reports/slither-${safe_name}.md" || true
+              done
+            fi
+          done
+
+      - name: Upload Slither V2 SARIF to GitHub Security tab
+        if: always() && hashFiles('contracts/security-reports/slither-eth-v2.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: contracts/security-reports/slither-eth-v2.sarif
+          category: slither-eth-v2
+
+      - name: Upload Slither V1 SARIF to GitHub Security tab
+        if: always() && hashFiles('contracts/security-reports/slither-eth-v1.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: contracts/security-reports/slither-eth-v1.sarif
+          category: slither-eth-v1
+
+      - name: Upload Slither reports artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slither-security-reports
+          path: contracts/security-reports/
+          if-no-files-found: warn
+
+  aderyn:
+    name: Aderyn Static Analysis (Cyfrin)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install Cyfrin Aderyn
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Cyfrin/aderyn/releases/latest/download/aderyn-installer.sh | sh
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.cyfrin/bin" >> "$GITHUB_PATH"
+      - name: Run Aderyn across all Solidity contracts
+        working-directory: contracts
+        run: |
+          mkdir -p security-reports
+          aderyn . --output security-reports/aderyn-report.md || true
+          aderyn . --output security-reports/aderyn-report.sarif || true
+          echo "### Aderyn Static Analysis Summary" >> "$GITHUB_STEP_SUMMARY"
+          head -n 80 security-reports/aderyn-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Upload Aderyn SARIF to GitHub Security tab
+        if: always() && hashFiles('contracts/security-reports/aderyn-report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: contracts/security-reports/aderyn-report.sarif
+          category: aderyn-solidity
+      - name: Upload Aderyn report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aderyn-security-report
+          path: contracts/security-reports/aderyn-report.*
+          if-no-files-found: warn
+
+  solhint-and-deps:
+    name: Solhint & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Lint all Solidity contracts (V1, V2, Tron & newer)
+        working-directory: contracts
+        run: |
+          npx --yes solhint --config .solhint.json 'contracts/**/*.sol' 'recovered/**/*.sol' 'tron/*.sol' || true
+      - name: Audit npm dependencies (high/critical summary)
+        run: |
+          npm audit --omit=dev --audit-level=high || true
+
+  codeql:
+    name: CodeQL Analysis (API, Web, Mobile & Shared)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: codeql-js-ts
