@@ -17,6 +17,27 @@ jobs:
   verify:
     uses: ./.github/workflows/ci.yml
 
+  detect-mobile:
+    name: Detect mobile app changes
+    runs-on: ubuntu-latest
+    outputs:
+      mobile_changed: ${{ steps.diff.outputs.mobile_changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: diff
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mobile_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only HEAD~1 HEAD -- apps/mobile packages/shared | grep -q .; then
+            echo "mobile_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mobile_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
   # Preview is the installable internal build already in eas.json (Android APK, iOS ad hoc).
   # EAS compiles on Expo's free queue. This job waits so the run uploads the APK.
   # Runner env vars are not sent to EAS. The app reads production URLs from app.json extra.
@@ -26,7 +47,8 @@ jobs:
     name: Build Android app (EAS preview)
     runs-on: ubuntu-latest
     timeout-minutes: 360
-    needs: verify
+    needs: [verify, detect-mobile]
+    if: needs.detect-mobile.outputs.mobile_changed == 'true'
     permissions:
       contents: write
     steps:
@@ -196,7 +218,8 @@ jobs:
     name: Build and submit iOS app (TestFlight)
     runs-on: ubuntu-latest
     timeout-minutes: 360
-    needs: verify
+    needs: [verify, detect-mobile]
+    if: needs.detect-mobile.outputs.mobile_changed == 'true'
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4

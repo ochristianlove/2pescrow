@@ -56,7 +56,7 @@ code, kbd, pre {
 a { color: var(--accent-2); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-.shell { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
+.shell { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; max-width: 100%; }
 
 .atmosphere {
   pointer-events: none;

@@ -150,9 +150,11 @@ jobs:
       - run: npm ci
       - name: Install Cyfrin Aderyn
         run: |
-          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Cyfrin/aderyn/releases/latest/download/aderyn-installer.sh | sh
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          curl -L https://raw.githubusercontent.com/Cyfrin/up/main/install | bash
+          export PATH="$HOME/.cyfrin/bin:$PATH"
+          cyfrinup
           echo "$HOME/.cyfrin/bin" >> "$GITHUB_PATH"
+          aderyn --version
       - name: Run Aderyn across all Solidity contracts
         working-directory: contracts
         run: |
